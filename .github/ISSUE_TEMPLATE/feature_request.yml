@@ -1,0 +1,26 @@
+name: Feature or learning task
+description: Propose a focused capability or learning step.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Goal
+      description: What capability or concept should this task address?
+    validations:
+      required: true
+  - type: textarea
+    id: learning
+    attributes:
+      label: Learning objectives
+      description: What should be understood after completing the task?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and acceptance criteria
+      description: Keep the task focused and verifiable.
+    validations:
+      required: true
