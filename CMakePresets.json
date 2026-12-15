@@ -1,0 +1,103 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-cpu-debug",
+      "displayName": "Windows CPU Debug",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CUDACORE_ENABLE_CUDA": "OFF",
+        "CUDACORE_BUILD_TESTS": "ON",
+        "CUDACORE_BUILD_EXAMPLES": "ON"
+      }
+    },
+    {
+      "name": "windows-cpu-release",
+      "displayName": "Windows CPU Release",
+      "inherits": "windows-cpu-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "windows-cuda-debug",
+      "displayName": "Windows CUDA Debug",
+      "inherits": "windows-cpu-debug",
+      "cacheVariables": {
+        "CUDACORE_ENABLE_CUDA": "ON",
+        "CMAKE_CUDA_ARCHITECTURES": "61"
+      }
+    },
+    {
+      "name": "windows-cuda-release",
+      "displayName": "Windows CUDA Release",
+      "inherits": "windows-cuda-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "linux-cpu-debug",
+      "displayName": "Linux CPU Debug",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CUDACORE_ENABLE_CUDA": "OFF",
+        "CUDACORE_BUILD_TESTS": "ON",
+        "CUDACORE_BUILD_EXAMPLES": "ON"
+      }
+    },
+    {
+      "name": "linux-cpu-release",
+      "displayName": "Linux CPU Release",
+      "inherits": "linux-cpu-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "linux-cuda-debug",
+      "displayName": "Linux CUDA Debug",
+      "inherits": "linux-cpu-debug",
+      "cacheVariables": {
+        "CUDACORE_ENABLE_CUDA": "ON",
+        "CMAKE_CUDA_ARCHITECTURES": "61"
+      }
+    },
+    {
+      "name": "linux-cuda-release",
+      "displayName": "Linux CUDA Release",
+      "inherits": "linux-cuda-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-cpu-debug", "configurePreset": "windows-cpu-debug", "configuration": "Debug" },
+    { "name": "windows-cpu-release", "configurePreset": "windows-cpu-release", "configuration": "Release" },
+    { "name": "windows-cuda-debug", "configurePreset": "windows-cuda-debug", "configuration": "Debug" },
+    { "name": "windows-cuda-release", "configurePreset": "windows-cuda-release", "configuration": "Release" },
+    { "name": "linux-cpu-debug", "configurePreset": "linux-cpu-debug" },
+    { "name": "linux-cpu-release", "configurePreset": "linux-cpu-release" },
+    { "name": "linux-cuda-debug", "configurePreset": "linux-cuda-debug" },
+    { "name": "linux-cuda-release", "configurePreset": "linux-cuda-release" }
+  ],
+  "testPresets": [
+    { "name": "windows-cpu-debug", "configurePreset": "windows-cpu-debug", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "windows-cpu-release", "configurePreset": "windows-cpu-release", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "windows-cuda-debug", "configurePreset": "windows-cuda-debug", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "windows-cuda-release", "configurePreset": "windows-cuda-release", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux-cpu-debug", "configurePreset": "linux-cpu-debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-cpu-release", "configurePreset": "linux-cpu-release", "output": { "outputOnFailure": true } },
+    { "name": "linux-cuda-debug", "configurePreset": "linux-cuda-debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-cuda-release", "configurePreset": "linux-cuda-release", "output": { "outputOnFailure": true } }
+  ]
+}

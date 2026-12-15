@@ -1,0 +1,33 @@
+# CMake build output
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Testing/
+
+# IDE and editor files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# CUDA artifacts
+*.cubin
+*.fatbin
+*.ptx
+*.cuf
+
+# Python cache and local environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+gh-token*
+*.pem

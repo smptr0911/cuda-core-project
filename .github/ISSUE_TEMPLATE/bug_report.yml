@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in implemented CudaCore functionality.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please report only behavior in functionality that exists today."
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, compiler, CMake, CUDA Toolkit, driver, and GPU (if applicable).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command and smallest relevant example.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build or test output
+      render: text
+    validations:
+      required: false

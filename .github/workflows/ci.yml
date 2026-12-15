@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-build-and-test:
+    name: CPU-only (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-24.04]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install CMake
+        uses: lukka/get-cmake@v3
+        with:
+          cmakeVersion: 3.31.6
+      - name: Configure
+        run: cmake -S . -B build -DCUDACORE_ENABLE_CUDA=OFF -DCUDACORE_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
