@@ -18,10 +18,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Install CMake
-        uses: lukka/get-cmake@v3
-        with:
-          cmakeVersion: 3.31.6
+      - name: Check CMake
+        run: cmake --version
       - name: Configure
         run: cmake -S . -B build -DCUDACORE_ENABLE_CUDA=OFF -DCUDACORE_BUILD_TESTS=ON
       - name: Build
